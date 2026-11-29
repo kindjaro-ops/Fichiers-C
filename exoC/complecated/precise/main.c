@@ -1,0 +1,109 @@
+#include <stdio.h>
+int getsum(int first,int second,int third)
+{
+ int sum=first+second+third;
+ return sum;
+}
+int getprod(int first,int second, int third)
+{
+ int prod=first*second*third;
+ return prod;
+}
+char prime(int n)
+{
+    int i=1;
+    double a=2.0;
+    int result;
+    double reste;
+    int temoin=0;
+     while(i*i<=n)
+    {
+     i++;
+    }
+     i--;
+     while(a<=i && temoin==0)
+     {
+     result=n/a;
+     reste=n-(a*result);
+     if(reste==0)
+     {
+     temoin=1;
+     }
+     a++;
+     }
+    if(temoin==0 && n>1)
+    {
+     return 'o';
+    }
+    else
+    {
+    return 'n';
+    }
+}
+int getinverse(int first,int second, int third)
+{
+  int inverse=third*100+second*10+first;
+  return inverse;
+}
+int getrest(int haut, int bas)
+{
+int result=haut/bas;
+int rest=haut-(result*bas);
+return rest;
+}
+void main()
+{
+ int n=10;
+ int premier;
+ int deuxieme;
+ int troisieme;
+ int somme;
+ int produit;
+ while(n<=999)
+ {
+ premier=n;
+ deuxieme=0;
+ troisieme=0;
+ if(n>=10 && n<100)
+ {
+ premier=n/10;
+ deuxieme=n-premier*10;
+ }
+ if(n>=100)
+ {
+ premier=n/100;
+ deuxieme=(n-premier*100)/10;
+ troisieme=n-premier*100-deuxieme*10;
+ }
+ int inverse=getinverse(premier, deuxieme, troisieme);
+ int urne=inverse-n;
+ if(urne<0)
+ {
+ urne*=-1;
+ }
+ int reste=getrest(urne,3);
+ somme=getsum(premier,deuxieme,troisieme);
+ if(n<10)
+ {
+  deuxieme=1;
+  troisieme=1;
+ }
+ if(n>=10 && n<100)
+ {
+  troisieme=1;
+ }
+ produit=getprod(premier,deuxieme,troisieme);
+
+ int primenum=somme+produit;
+
+
+ char confirmation=prime(primenum);
+
+ if(confirmation=='o'&& reste==0)
+ {
+ printf("%d\n",n);
+ }
+
+ n++;
+ }
+}

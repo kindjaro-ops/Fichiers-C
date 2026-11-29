@@ -1,0 +1,5 @@
+# depslib dependency file v1.0
+1794827944 source:/home/kasparrow/Bureau/Back_up/exomaths/intrus/main.c
+	<stdio.h>
+	<stdlib.h>
+
